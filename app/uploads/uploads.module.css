@@ -1,0 +1,748 @@
+/* app/uploads/uploads.module.css
+   Improved table layout, larger side gutters, and clear action buttons.
+   CSS Modules safe (all selectors local or scoped under .table/.container).
+*/
+
+.container {
+  --bg: #ffffff;
+  --card-bg: #f7fbff;
+  --panel: #fbfdff;
+  --muted: #667085;
+  --text: #0f172a;
+  --accent-1: #3b82f6;
+  --accent-2: #60a5fa;
+  --accent-3: #eef6ff;
+  --danger: #ef4444;
+  --table-border: #e6edf8;
+  --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  --bg-main: linear-gradient(180deg, #f4f8fc, #eef6ff);
+  --panel-bg: #ffffff;
+  --panel-soft: #f7fbff;
+
+  --text-main: #0f172a;
+  --text-muted: #667085;
+
+  --primary: #3b82f6;
+  --primary-soft: #60a5fa;
+  --primary-bg: #eef6ff;
+
+  --border-soft: rgba(99,179,255,0.12);
+  --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.06);
+
+  /* a little narrower and more horizontal padding to leave visible border both sides */
+  max-width: 76rem;
+  margin: 1.5rem auto;
+  padding: 3rem 3.5rem;
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  background: linear-gradient(180deg, #f4f8fc, #eef6ff);
+  color: #334155;
+}
+
+/* HERO block */
+.hero {
+  background: linear-gradient(180deg, rgba(238,246,255,0.9), rgba(121, 173, 226, 0.212));
+  border: 1px solid rgba(99,179,255,0.12);
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  text-align: center;
+  margin: 0;
+  color: var(--text);
+}
+.description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 120ch;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: calc(1.5rem * 4);
+}
+
+/* vertical key points inside hero */
+.techGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-left: 0;
+}
+.techCard {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  color: #23415a;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+/* .techCard::before {
+  content: "•";
+  color: var(--accent-1);
+  margin-right: 3px;
+} */
+
+/* header/action row */
+.headerRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 18px 0;
+  
+}
+.addButton {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.addButton:hover { transform: translateY(-2px); }
+
+/* TABLE: add side gutters by limiting table max width and centering */
+.table {
+  width: 100%;
+  /* reduce width inside container so visible space at both sides */
+  /* max-width: calc(100% - 100px); */
+  margin: 0 auto 5px auto;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 2px 8px rgba(6, 24, 44, 0.04);
+  table-layout: fixed;
+  word-break: break-word;
+  font-size: 0.95rem;
+  
+}
+
+/* header */
+.thead {
+  background: linear-gradient(180deg, #f4f8fc, #eef6ff);
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #f4f8fc);
+  color: #334155;
+}
+.th {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--table-border);
+  vertical-align: middle;
+  font-weight: 700;
+  color: #24303a;
+}
+
+/* explicit column sizing (keeps desc visible) */
+.table thead tr .th:nth-child(1) { width: 6%; }  /* Serial */
+.table thead tr .th:nth-child(2) { width: 15%; } /* Title */
+.table thead tr .th:nth-child(3) { width: 15%; } /* Description */
+.table thead tr .th:nth-child(4) { width: 14%; } /* Subtitle */
+.table thead tr .th:nth-child(5) { width: 15%; } /* File */
+.table thead tr .th:nth-child(6) { width: 10%; } /* Actions */
+
+/* body rows (striping & hover) */
+.table tbody tr { background: transparent; transition: background-color .12s ease; }
+.table tbody tr:nth-child(odd) { background: rgba(244,250,255,0.6); } /* light stripe */
+.table tbody tr:hover { background: rgba(220,235,255,0.75); }
+
+/* scope td/th styling under .table (CSS Modules safe) */
+.table td,
+.table th,
+.table .td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--table-border);
+  white-space: normal;
+  word-break: break-word;
+  color: var(--text);
+}
+
+/* file link */
+.fileLink {
+  color: var(--accent-1);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* utility cell styles */
+.cell { padding: 12px 16px; color: var(--text); white-space: normal; word-break: break-word; }
+.cellMuted { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+
+/* subtitle / description cell */
+.subtitle { display: block; color: #12324a; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+.descriptionCell { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+
+/* ACTIONS: 3 buttons, consistent size and horizontal labels */
+.actions {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* base action button: force horizontal text and prevent vertical stacking */
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;           /* wider so labels don't wrap into vertical letters */
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(6,24,44,0.06);
+  white-space: nowrap;       /* prevent wrapping */
+  writing-mode: horizontal-tb; /* ensure horizontal writing */
+  text-orientation: mixed;
+  line-height: 1;            /* avoid extra line-height spacing */
+  letter-spacing: 0;         /* remove tightened spacing that can cause stacking */
+}
+
+/* individual action colors */
+.viewButton { background: linear-gradient(180deg, #60a5fa, #3b82f6); }
+.editButton { background: linear-gradient(180deg, #60a5fa, #3b82f6); }
+.deleteButton { background: linear-gradient(180deg, #fb7185, #ef4444); }
+
+/* subtle hover */
+.actionButton:hover { transform: translateY(-2px); opacity: 0.98; }
+
+/* smaller screens: allow horizontal scroll */
+@media (max-width: 900px) {
+  .table { display: block; overflow: auto; white-space: nowrap; max-width: 100%; margin: 0; }
+  .thead .th { min-width: 160px; }
+}
+
+/* ----- Form / Input helpers (used by Edit page and RAG page) ----- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+.label {
+  font-weight: 600;
+  color: #24303a;
+  font-size: 0.95rem;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6edf8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  /* background: #60a5fa0A; light accent background */
+  color: var(--text);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+}
+
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6edf8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  /* background: #60a5fa0A; light accent background */
+  color: var(--text);
+  resize: vertical;
+  min-height: 88px;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+}
+
+/* Reuse existing .addButton and .button styles for action buttons */
+
+/* File cell helpers so file link doesn't collide with actions */
+.fileCell {
+  padding-right: 12px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.fileLink {
+  display: inline-block;
+  color: var(--accent-1);
+  font-weight: 700;
+  text-decoration: underline;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileUrl {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Small pre/response card for RAG answers */
+.pre {
+  background: linear-gradient(180deg, rgba(238,246,255,0.5), rgba(247,251,255,0.35));
+  border: 1px solid rgba(99,179,255,0.08);
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* ===== UploadView helpers: links, meta info, header buttons, transcript, download btn ===== */
+
+/* General inline links used in UploadView and UploadRow */
+.link {
+  color: var(--accent-1);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.link:hover { color: #1e59d6; }
+
+/* Small metadata line (Type / Media URL etc) */
+.metaInfo {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 8px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Buttons area next to transcript header */
+.headerButtons {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  align-items: center;
+}
+
+/* Download transcript button */
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg,#60a5fa,#3b82f6);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.downloadBtn:hover {
+  filter: brightness(0.96);
+  text-decoration: none;
+}
+
+/* Transcript heading and content */
+.transcriptHeader {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.transcript {
+  white-space: pre-wrap;
+  background: #ffffff;
+  border: 1px solid rgba(99,179,255,0.06);
+  padding: 14px;
+  border-radius: 8px;
+  color: var(--text);
+  margin-top: 12px;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(6,24,44,0.03);
+}
+
+/* small alignment helper: keeps the header + buttons on one row comfortably */
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* small responsive tweaks */
+@media (max-width: 760px) {
+  .headerButtons {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .metaInfo { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* ===== UploadPortal helpers (use with UploadPortal.jsx) ===== */
+
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6edf8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: white;
+  color: var(--text);
+}
+
+.uploadSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.status {
+  margin-top: 16px;
+  padding: 10px;
+  background: #f3f7fb;
+  color: var(--text);
+  border-radius: 8px;
+  border: 1px solid rgba(59,130,246,0.06);
+  font-weight: 600;
+}
+
+/* ===== RAG Chatbot helpers (use with app/rag/[id]/page.tsx) ===== */
+
+.chatContainer {
+  height: 60vh;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid rgba(99,179,255,0.08);
+}
+
+.messageWrapper {
+  margin-bottom: 14px;
+  display: flex;
+}
+
+.messageWrapperUser {
+  justify-content: flex-end;
+}
+
+.messageWrapperAssistant {
+  justify-content: flex-start;
+}
+
+.messageBubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.messageBubbleUser {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  color: white;
+}
+
+.messageBubbleAssistant {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.typingIndicator {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  align-items: flex-end;
+}
+
+/* ======== PAGE WRAPPER ======== */
+.page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4f8fc, #eef6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-family: "Inter", sans-serif;
+  color: #0f172a;
+}
+
+/* ======== CHATBOT CARD ======== */
+.rag-card {
+  width: 100%;
+  max-width: 900px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: #60a5fa;
+  border-radius: 16px;
+  border: 1px solid rgba(99,179,255,0.12);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+/* ======== HEADER ======== */
+.rag-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  color: #f7fbff;
+  border-bottom: 1px solid rgba(99,179,255,0.12);
+  background: #60a5fa;
+
+  /* background: linear-gradient(180deg, #f4f8fc, #eef6ff); */
+}
+
+/* ======== CHAT WINDOW ======== */
+.rag-response {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f7fbff;
+  scroll-behavior: smooth;
+}
+
+/* ======== CHAT BUBBLES ======== */
+.chat-message {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  word-break: break-word;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* USER */
+.chat-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+/* AI */
+.chat-ai {
+  align-self: flex-start;
+  background: rgb(233, 233, 233);
+  border: 1px solid rgba(99,179,255,0.12);
+  color: #0f172a;
+  border-bottom-left-radius: 2px;
+}
+
+/* ======== INPUT BAR ======== */
+.chat-input-bar {
+  display: flex;
+  gap: 12px;
+  padding: 1.25rem;
+  border-top: 1px solid rgba(99,179,255,0.12);
+  background: white;
+}
+
+/* ======== TEXTAREA ======== */
+.rag-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #e6edf8;
+  background: #f8fafc;
+  font-size: 0.95rem;
+  color: #0f172a;
+  resize: none;
+  transition: all 0.2s ease;
+}
+
+.rag-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+/* ======== SEND BUTTON ======== */
+.rag-btn {
+  padding: 0 24px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.rag-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #667085;
+}
+
+.rag-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.techCard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.techIcon {
+  font-size: 1.1rem;
+  color: #3b82f6; /* tweak as needed */
+}
+.backButton {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+
+  background:  linear-gradient(135deg, #3b82f6, #60a5fa);
+  border: none;
+  color: #ffffff; /* neutral gray */
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+
+  padding: 4px 6px;
+  border-radius: 6px;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.backButton:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #111827;
+}
+
+/* Folder / Category View Styles */
+.categoryContainer {
+  margin-bottom: 1rem;
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  background: #f8fafc;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+  transition: background 0.2s;
+  border-bottom: 1px solid transparent;
+}
+
+.categoryHeader:hover {
+  background: #f1f5f9;
+}
+
+.folderIcon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+  color: var(--accent-1);
+}
+
+.uploadList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--table-border);
+}
+
+.uploadItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--table-border);
+  transition: background 0.1s;
+  background: white;
+}
+
+.uploadItem:last-child {
+  border-bottom: none;
+}
+
+.uploadItem:hover {
+  background: #f8fafc;
+}
+
+.fileIcon {
+  color: var(--muted);
+  margin-right: 14px;
+}
+
+.uploadTitle {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}

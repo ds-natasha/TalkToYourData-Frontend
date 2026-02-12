@@ -1,0 +1,131 @@
+/* ======== PAGE WRAPPER ========
+.page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-family: "Inter", sans-serif;
+  color: #e5e7eb;
+}
+
+/* ======== CHATBOT CARD ======== */
+.rag-card {
+  width: 100%;
+  max-width: 900px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+/* ======== HEADER ======== */
+.rag-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 1.4rem 1rem;
+  background: linear-gradient(90deg, #60a5fa, #5eead4);
+  -webkit-background-clip: text;
+  color: transparent;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* ======== CHAT WINDOW ======== */
+.rag-response {
+  flex: 1;
+  padding: 1.8rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.4),
+    rgba(2, 6, 23, 0.4)
+  );
+}
+
+/* ======== CHAT BUBBLES ======== */
+.chat-message {
+  max-width: 72%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* USER */
+.chat-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+/* AI */
+.chat-ai {
+  align-self: flex-start;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #e5e7eb;
+  border-bottom-left-radius: 6px;
+}
+
+/* ======== INPUT BAR ======== */
+.chat-input-bar {
+  display: flex;
+  gap: 12px;
+  padding: 1.2rem;
+  background: rgba(2, 6, 23, 0.85);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* ======== TEXTAREA ======== */
+.rag-input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: white;
+  font-size: 0.95rem;
+  resize: none;
+  min-height: 48px;
+}
+
+.rag-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+/* ======== SEND BUTTON ======== */
+.rag-btn {
+  padding: 0 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.rag-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+}
+
+.rag-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+} 
