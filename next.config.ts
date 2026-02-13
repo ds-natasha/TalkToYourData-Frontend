@@ -19,7 +19,7 @@ const rewrites = () => {
       // View uploads (CRUD)
       source: "/api/uploads/:path*",
       destination: "http://192.168.8.75:8094/uploads/:path*",
-    },  
+    },
     {
       // rag query
       source: "/api/rag/:path*",
@@ -30,7 +30,12 @@ const rewrites = () => {
       source: "/api/chat/stream/:path*",
       destination: "http://192.168.8.75:8094/chat/stream/:path*",
     },
-    
+    {
+      // categories
+      source: "/api/categories/:path*",
+      destination: "http://192.168.8.75:8094/categories/:path*",
+    },
+
   ];
 };
 

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import axios from "@/lib/axiosClient";
 import styles from "@/app/uploads/uploads.module.css";
 
@@ -17,6 +17,8 @@ const UploadPortal = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [processingProgress, setProcessingProgress] = useState(0);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
 
   // File size limits in bytes
   const FILE_SIZE_LIMITS = {
@@ -123,6 +125,7 @@ const UploadPortal = () => {
           title,
           subtitle,
           description,
+          category: categoryParam, // Pass category here
         });
         const id = response.data.id;
         setUploadId(id);
@@ -142,6 +145,9 @@ const UploadPortal = () => {
       formData.append("title", title);
       formData.append("subtitle", subtitle);
       formData.append("description", description);
+      if (categoryParam) {
+        formData.append("category", categoryParam);
+      }
 
       setLoading(true);
       setUploadProgress(0);
@@ -201,9 +207,9 @@ const UploadPortal = () => {
 
   return (
     <div className={styles.container}>
-        <button onClick={() => router.back()} className={styles.addButton}>
-            &larr; All Uploads
-        </button>
+      <button onClick={() => router.back()} className={styles.addButton}>
+        &larr; All Uploads
+      </button>
       <h2 className={styles.title}>Upload Portal</h2>
 
       <div className={styles.formGroup}>
@@ -217,8 +223,8 @@ const UploadPortal = () => {
           required
         />
         {!title.trim() && (
-            <span className={styles.error}>Title is required</span>
-  )}
+          <span className={styles.error}>Title is required</span>
+        )}
       </div>
 
       <div className={styles.formGroup}>
@@ -241,6 +247,19 @@ const UploadPortal = () => {
           placeholder="Enter description"
         />
       </div>
+
+      {categoryParam && (
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Category:</label>
+          <input
+            type="text"
+            value={categoryParam}
+            disabled
+            className={styles.input}
+            style={{ backgroundColor: "#f0f0f0", color: "#555" }}
+          />
+        </div>
+      )}
 
       <div className={styles.formGroup}>
         <label className={styles.label}>Select Content Type:</label>
@@ -284,10 +303,10 @@ const UploadPortal = () => {
 
         <button
           onClick={handleSubmit}
-        //   disabled={loading}{!title.trim()}
+          //   disabled={loading}{!title.trim()}
           className={styles.addButton}
           style={{ marginTop: 8 }}
-          
+
         >
           {loading ? "Processing..." : "Submit"}
         </button>

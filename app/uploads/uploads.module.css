@@ -26,7 +26,7 @@
   --primary-soft: #60a5fa;
   --primary-bg: #eef6ff;
 
-  --border-soft: rgba(99,179,255,0.12);
+  --border-soft: rgba(99, 179, 255, 0.12);
   --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.06);
 
   /* a little narrower and more horizontal padding to leave visible border both sides */
@@ -39,18 +39,20 @@
   color: var(--text);
   background: linear-gradient(180deg, #f4f8fc, #eef6ff);
   color: #334155;
+  position: relative;
 }
 
 /* HERO block */
 .hero {
-  background: linear-gradient(180deg, rgba(238,246,255,0.9), rgba(121, 173, 226, 0.212));
-  border: 1px solid rgba(99,179,255,0.12);
+  background: linear-gradient(180deg, rgba(238, 246, 255, 0.9), rgba(121, 173, 226, 0.212));
+  border: 1px solid rgba(99, 179, 255, 0.12);
   padding: 22px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
+
 .title {
   font-size: 2.1rem;
   font-weight: 900;
@@ -58,6 +60,7 @@
   margin: 0;
   color: var(--text);
 }
+
 .description {
   margin: 0;
   color: var(--muted);
@@ -67,6 +70,7 @@
   text-align: left;
   display: -webkit-box;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   max-height: calc(1.5rem * 4);
@@ -80,6 +84,7 @@
   margin-top: 6px;
   padding-left: 0;
 }
+
 .techCard {
   display: flex;
   gap: 5px;
@@ -89,6 +94,7 @@
   border-radius: 8px;
   font-weight: 600;
 }
+
 /* .techCard::before {
   content: "•";
   color: var(--accent-1);
@@ -101,8 +107,9 @@
   justify-content: flex-end;
   gap: 12px;
   margin: 18px 0;
-  
+
 }
+
 .addButton {
   background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
   color: white;
@@ -112,7 +119,10 @@
   border: none;
   cursor: pointer;
 }
-.addButton:hover { transform: translateY(-2px); }
+
+.addButton:hover {
+  transform: translateY(-2px);
+}
 
 /* TABLE: add side gutters by limiting table max width and centering */
 .table {
@@ -128,7 +138,7 @@
   table-layout: fixed;
   word-break: break-word;
   font-size: 0.95rem;
-  
+
 }
 
 /* header */
@@ -141,9 +151,10 @@
   background: linear-gradient(180deg, #f4f8fc);
   color: #334155;
 }
+
 .th {
   padding: 14px 16px;
-  text-align: left;
+  text-align: center;
   border-bottom: 1px solid var(--table-border);
   vertical-align: middle;
   font-weight: 700;
@@ -151,23 +162,58 @@
 }
 
 /* explicit column sizing (keeps desc visible) */
-.table thead tr .th:nth-child(1) { width: 6%; }  /* Serial */
-.table thead tr .th:nth-child(2) { width: 15%; } /* Title */
-.table thead tr .th:nth-child(3) { width: 15%; } /* Description */
-.table thead tr .th:nth-child(4) { width: 14%; } /* Subtitle */
-.table thead tr .th:nth-child(5) { width: 15%; } /* File */
-.table thead tr .th:nth-child(6) { width: 10%; } /* Actions */
+.table thead tr .th:nth-child(1) {
+  width: 6%;
+}
+
+/* Serial */
+.table thead tr .th:nth-child(2) {
+  width: 15%;
+}
+
+/* Title */
+.table thead tr .th:nth-child(3) {
+  width: 15%;
+}
+
+/* Description */
+.table thead tr .th:nth-child(4) {
+  width: 14%;
+}
+
+/* Subtitle */
+.table thead tr .th:nth-child(5) {
+  width: 15%;
+}
+
+/* File */
+.table thead tr .th:nth-child(6) {
+  width: 10%;
+}
+
+/* Actions */
 
 /* body rows (striping & hover) */
-.table tbody tr { background: transparent; transition: background-color .12s ease; }
-.table tbody tr:nth-child(odd) { background: rgba(244,250,255,0.6); } /* light stripe */
-.table tbody tr:hover { background: rgba(220,235,255,0.75); }
+.table tbody tr {
+  background: transparent;
+  transition: background-color .12s ease;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: rgba(244, 250, 255, 0.6);
+}
+
+/* light stripe */
+.table tbody tr:hover {
+  background: rgba(220, 235, 255, 0.75);
+}
 
 /* scope td/th styling under .table (CSS Modules safe) */
 .table td,
 .table th,
 .table .td {
   padding: 12px 14px;
+  text-align: center;
   vertical-align: top;
   border-bottom: 1px solid var(--table-border);
   white-space: normal;
@@ -183,19 +229,40 @@
 }
 
 /* utility cell styles */
-.cell { padding: 12px 16px; color: var(--text); white-space: normal; word-break: break-word; }
-.cellMuted { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+.cell {
+  padding: 12px 16px;
+  color: var(--text);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.cellMuted {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
 
 /* subtitle / description cell */
-.subtitle { display: block; color: #12324a; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
-.descriptionCell { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.subtitle {
+  display: block;
+  color: #12324a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.descriptionCell {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
 
 /* ACTIONS: 3 buttons, consistent size and horizontal labels */
 .actions {
   display: flex;
   gap: 2px;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 /* base action button: force horizontal text and prevent vertical stacking */
@@ -203,7 +270,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 86px;           /* wider so labels don't wrap into vertical letters */
+  min-width: 86px;
+  /* wider so labels don't wrap into vertical letters */
   height: 40px;
   padding: 0 14px;
   border-radius: 10px;
@@ -212,26 +280,50 @@
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
-  box-shadow: 0 4px 10px rgba(6,24,44,0.06);
-  white-space: nowrap;       /* prevent wrapping */
-  writing-mode: horizontal-tb; /* ensure horizontal writing */
+  box-shadow: 0 4px 10px rgba(6, 24, 44, 0.06);
+  white-space: nowrap;
+  /* prevent wrapping */
+  writing-mode: horizontal-tb;
+  /* ensure horizontal writing */
   text-orientation: mixed;
-  line-height: 1;            /* avoid extra line-height spacing */
-  letter-spacing: 0;         /* remove tightened spacing that can cause stacking */
+  line-height: 1;
+  /* avoid extra line-height spacing */
+  letter-spacing: 0;
+  /* remove tightened spacing that can cause stacking */
 }
 
 /* individual action colors */
-.viewButton { background: linear-gradient(180deg, #60a5fa, #3b82f6); }
-.editButton { background: linear-gradient(180deg, #60a5fa, #3b82f6); }
-.deleteButton { background: linear-gradient(180deg, #fb7185, #ef4444); }
+.viewButton {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+}
+
+.editButton {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+}
+
+.deleteButton {
+  background: linear-gradient(180deg, #fb7185, #ef4444);
+}
 
 /* subtle hover */
-.actionButton:hover { transform: translateY(-2px); opacity: 0.98; }
+.actionButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.98;
+}
 
 /* smaller screens: allow horizontal scroll */
 @media (max-width: 900px) {
-  .table { display: block; overflow: auto; white-space: nowrap; max-width: 100%; margin: 0; }
-  .thead .th { min-width: 160px; }
+  .table {
+    display: block;
+    overflow: auto;
+    white-space: nowrap;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .thead .th {
+    min-width: 160px;
+  }
 }
 
 /* ----- Form / Input helpers (used by Edit page and RAG page) ----- */
@@ -268,7 +360,7 @@
 .input:focus {
   outline: none;
   border-color: var(--accent-1);
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
 }
 
 .textarea {
@@ -286,7 +378,7 @@
 .textarea:focus {
   outline: none;
   border-color: var(--accent-1);
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
 }
 
 /* Reuse existing .addButton and .button styles for action buttons */
@@ -321,8 +413,8 @@
 
 /* Small pre/response card for RAG answers */
 .pre {
-  background: linear-gradient(180deg, rgba(238,246,255,0.5), rgba(247,251,255,0.35));
-  border: 1px solid rgba(99,179,255,0.08);
+  background: linear-gradient(180deg, rgba(238, 246, 255, 0.5), rgba(247, 251, 255, 0.35));
+  border: 1px solid rgba(99, 179, 255, 0.08);
   padding: 12px 14px;
   border-radius: 8px;
   color: var(--text);
@@ -350,7 +442,10 @@
   font-weight: 700;
   text-decoration: underline;
 }
-.link:hover { color: #1e59d6; }
+
+.link:hover {
+  color: #1e59d6;
+}
 
 /* Small metadata line (Type / Media URL etc) */
 .metaInfo {
@@ -377,13 +472,14 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: linear-gradient(180deg,#60a5fa,#3b82f6);
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
 }
+
 .downloadBtn:hover {
   filter: brightness(0.96);
   text-decoration: none;
@@ -400,13 +496,13 @@
 .transcript {
   white-space: pre-wrap;
   background: #ffffff;
-  border: 1px solid rgba(99,179,255,0.06);
+  border: 1px solid rgba(99, 179, 255, 0.06);
   padding: 14px;
   border-radius: 8px;
   color: var(--text);
   margin-top: 12px;
   line-height: 1.5;
-  box-shadow: 0 2px 8px rgba(6,24,44,0.03);
+  box-shadow: 0 2px 8px rgba(6, 24, 44, 0.03);
 }
 
 /* small alignment helper: keeps the header + buttons on one row comfortably */
@@ -423,7 +519,12 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .metaInfo { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+  .metaInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 }
 
 /* ===== UploadPortal helpers (use with UploadPortal.jsx) ===== */
@@ -451,7 +552,7 @@
   background: #f3f7fb;
   color: var(--text);
   border-radius: 8px;
-  border: 1px solid rgba(59,130,246,0.06);
+  border: 1px solid rgba(59, 130, 246, 0.06);
   font-weight: 600;
 }
 
@@ -463,7 +564,7 @@
   padding: 12px;
   background: #f9fafb;
   border-radius: 8px;
-  border: 1px solid rgba(99,179,255,0.08);
+  border: 1px solid rgba(99, 179, 255, 0.08);
 }
 
 .messageWrapper {
@@ -531,7 +632,7 @@
   flex-direction: column;
   background: #60a5fa;
   border-radius: 16px;
-  border: 1px solid rgba(99,179,255,0.12);
+  border: 1px solid rgba(99, 179, 255, 0.12);
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
   overflow: hidden;
 }
@@ -543,7 +644,7 @@
   text-align: center;
   padding: 0.5rem 1rem;
   color: #f7fbff;
-  border-bottom: 1px solid rgba(99,179,255,0.12);
+  border-bottom: 1px solid rgba(99, 179, 255, 0.12);
   background: #60a5fa;
 
   /* background: linear-gradient(180deg, #f4f8fc, #eef6ff); */
@@ -569,7 +670,7 @@
   font-size: 0.95rem;
   line-height: 1.6;
   word-break: break-word;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 /* USER */
@@ -584,7 +685,7 @@
 .chat-ai {
   align-self: flex-start;
   background: rgb(233, 233, 233);
-  border: 1px solid rgba(99,179,255,0.12);
+  border: 1px solid rgba(99, 179, 255, 0.12);
   color: #0f172a;
   border-bottom-left-radius: 2px;
 }
@@ -594,7 +695,7 @@
   display: flex;
   gap: 12px;
   padding: 1.25rem;
-  border-top: 1px solid rgba(99,179,255,0.12);
+  border-top: 1px solid rgba(99, 179, 255, 0.12);
   background: white;
 }
 
@@ -615,7 +716,7 @@
   outline: none;
   border-color: #3b82f6;
   background: white;
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 /* ======== SEND BUTTON ======== */
@@ -649,16 +750,19 @@
 
 .techIcon {
   font-size: 1.1rem;
-  color: #3b82f6; /* tweak as needed */
+  color: #3b82f6;
+  /* tweak as needed */
 }
+
 .backButton {
   position: absolute;
   top: 25px;
   left: 25px;
 
-  background:  linear-gradient(135deg, #3b82f6, #60a5fa);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
   border: none;
-  color: #ffffff; /* neutral gray */
+  color: #ffffff;
+  /* neutral gray */
   padding: 10px 18px;
   border-radius: 10px;
   font-weight: 700;
@@ -683,7 +787,7 @@
   border-radius: 8px;
   background: white;
   overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 .categoryHeader {
@@ -745,4 +849,52 @@
   font-size: 0.95rem;
   color: var(--text);
   font-weight: 500;
+}
+
+/* Folder Grid View */
+.folderGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.folderCard {
+  background: white;
+  border: 1px solid var(--table-border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  min-height: 160px;
+}
+
+.folderCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  border-color: var(--accent-2);
+}
+
+.folderIconLarge {
+  font-size: 3rem;
+  color: var(--accent-1);
+  margin-bottom: 8px;
+}
+
+.folderName {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.folderCount {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
